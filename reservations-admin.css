@@ -1,1 +1,312 @@
 
+/* =====================================
+   MALO VTC - Reservation Management
+   Developed by GODZYA GROUP
+===================================== */
+
+.reservation-manager {
+    width: 100%;
+    color: #ffffff;
+}
+
+.reservation-intro {
+    color: #a8b1bf;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0 0 25px;
+}
+
+/* SEARCH AND FILTER */
+
+.reservation-toolbar {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.reservation-manager input,
+.reservation-manager select,
+.reservation-manager textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid rgba(213,181,120,.25);
+    border-radius: 8px;
+    background: #081321;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 16px;
+    outline: none;
+    color-scheme: dark;
+    transition: border-color .2s ease;
+}
+
+.reservation-manager input:focus,
+.reservation-manager select:focus,
+.reservation-manager textarea:focus {
+    border-color: #d5b578;
+    box-shadow: 0 0 0 2px rgba(213,181,120,.1);
+}
+
+.reservation-manager input::placeholder,
+.reservation-manager textarea::placeholder {
+    color: #8290a3;
+}
+
+.reservation-manager select option {
+    background: #101e30;
+    color: #ffffff;
+}
+
+.reservation-manager textarea {
+    resize: vertical;
+    min-height: 100px;
+    line-height: 1.7;
+}
+
+/* BUTTONS */
+
+.reservation-button {
+    border: none;
+    border-radius: 8px;
+    padding: 14px 20px;
+    background: linear-gradient(
+        135deg,
+        #ead3a0,
+        #b89555
+    );
+    color: #081321;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity .2s ease;
+}
+
+.reservation-button:hover {
+    opacity: .9;
+}
+
+.reservation-button:disabled {
+    opacity: .5;
+    cursor: wait;
+}
+
+.reservation-button:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+}
+
+/* RESERVATION LIST */
+
+#reservationList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+#reservationNotice {
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 15px 0 22px;
+}
+
+/* RESERVATION CARDS */
+
+.reservation-card {
+    min-width: 0;
+    background: #101e30;
+    border: 1px solid rgba(213,181,120,.25);
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.15);
+    transition: border-color .2s ease;
+}
+
+.reservation-card:hover {
+    border-color: rgba(213,181,120,.6);
+}
+
+.reservation-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(213,181,120,.2);
+}
+
+.reservation-header h3 {
+    margin: 0;
+    font-size: 19px;
+    color: #ffffff;
+    overflow-wrap: anywhere;
+}
+
+.reservation-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(213,181,120,.3);
+    background: rgba(213,181,120,.1);
+    color: #d5b578;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* CUSTOMER INFORMATION */
+
+.reservation-details {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.reservation-details p {
+    margin: 0;
+    color: #d4dbe5;
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.reservation-details strong {
+    display: block;
+    color: #d5b578;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .4px;
+    margin-bottom: 3px;
+}
+
+/* ADMINISTRATION FORM */
+
+.reservation-form {
+    display: grid;
+    gap: 18px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(213,181,120,.2);
+}
+
+.reservation-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    font-size: 13px;
+    color: #ffffff;
+}
+
+.reservation-form .reservation-button {
+    width: 100%;
+    padding: 16px;
+    line-height: 1.5;
+}
+
+.reservation-feedback {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.reservation-feedback:empty {
+    display: none;
+}
+
+/* EMPTY STATE */
+
+.reservation-empty {
+    grid-column: 1 / -1;
+    padding: 50px 25px;
+    text-align: center;
+    background: #101e30;
+    border: 1px dashed rgba(213,181,120,.35);
+    border-radius: 14px;
+}
+
+.reservation-empty::before {
+    content: "\2014";
+    display: block;
+    margin-bottom: 15px;
+    color: #d5b578;
+    font-size: 35px;
+}
+
+.reservation-empty h3 {
+    color: #d5b578;
+    font-size: 19px;
+    margin: 0 0 12px;
+}
+
+.reservation-empty p {
+    color: #a8b1bf;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+
+    #reservationList {
+        grid-template-columns: 1fr;
+    }
+
+    .reservation-toolbar {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    #reservationSearch {
+        grid-column: 1 / -1;
+    }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .reservation-toolbar {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .reservation-toolbar .reservation-button {
+        width: 100%;
+    }
+
+    .reservation-card {
+        padding: 20px 16px;
+    }
+
+    .reservation-header h3 {
+        font-size: 17px;
+    }
+
+    .reservation-details p {
+        font-size: 13px;
+    }
+
+    .reservation-empty {
+        padding: 35px 15px;
+    }
+
+    .reservation-form {
+        gap: 16px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .reservation-manager *,
+    .reservation-manager *::before {
+        transition: none;
+    }
+
+}
+
+/* END - GODZYA GROUP */
