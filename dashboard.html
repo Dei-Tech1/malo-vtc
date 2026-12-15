@@ -754,7 +754,33 @@ function showPage(page) {
     const description =
         document.getElementById("moduleDescription");
 
-    if (page === "settings" && currentProfile) {
+    const moduleContainer =
+        document.getElementById("moduleContainer");
+
+    moduleContainer.replaceChildren();
+    description.hidden = false;
+
+    if (page === "reservations") {
+
+        description.hidden = true;
+
+        if (window.MaloReservations) {
+
+            window.MaloReservations.mount(
+                moduleContainer,
+                loadStatistics
+            );
+
+        } else {
+
+            description.hidden = false;
+
+            description.textContent =
+                "Module de réservation indisponible.";
+
+        }
+
+    } else if (page === "settings" && currentProfile) {
 
         description.textContent =
             "Compte : " + currentProfile.full_name +
