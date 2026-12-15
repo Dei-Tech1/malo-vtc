@@ -5,7 +5,7 @@ const SUPABASE_URL =
     "https://emaoxagsjukwnjjowycz.supabase.co";
 
 const SUPABASE_KEY =
-    sb_publishable_eWUXXYC6rQbNYURhE5rBHA_cH-pt0zI
+    sb_publishable_eWUXXYC6rQbNYURhE5rBHA_cH-pt0zI";
 
 const maloSupabase = window.supabase.createClient(
     SUPABASE_URL,
