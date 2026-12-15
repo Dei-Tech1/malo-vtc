@@ -1,1 +1,951 @@
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+
+<title>Tableau de bord | MALO VTC</title>
+
+<style>
+
+:root {
+    --navy: #081321;
+    --panel: #101e30;
+    --gold: #d5b578;
+    --white: #ffffff;
+    --muted: #a8b1bf;
+    --border: rgba(213,181,120,.2);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    background: var(--navy);
+    color: var(--white);
+    font-family: Arial, sans-serif;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    cursor: pointer;
+    font: inherit;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 260px;
+    padding: 28px 18px;
+    background: #0c1929;
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    z-index: 100;
+}
+
+.brand {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.brand h1 {
+    color: var(--gold);
+    font-family: Georgia, serif;
+    letter-spacing: 4px;
+    font-size: 27px;
+    margin: 0 0 10px;
+}
+
+.brand p {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.nav-label {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin: 25px 12px 12px;
+}
+
+.nav-button {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    padding: 15px 12px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    text-align: left;
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+.nav-button i {
+    width: 19px;
+    height: 19px;
+    color: var(--gold);
+}
+
+.nav-button:hover,
+.nav-button.active {
+    background: rgba(213,181,120,.1);
+    color: var(--gold);
+}
+
+.logout {
+    color: #fca5a5;
+}
+
+.main {
+    margin-left: 260px;
+    min-height: 100vh;
+}
+
+.topbar {
+    min-height: 76px;
+    padding: 18px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    border-bottom: 1px solid var(--border);
+    background: #0c1929;
+}
+
+.topbar-title {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.menu-button {
+    display: none;
+    background: transparent;
+    border: none;
+    color: var(--gold);
+    padding: 5px;
+}
+
+.account {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    color: var(--gold);
+    display: grid;
+    place-items: center;
+}
+
+.account-name {
+    font-size: 13px;
+}
+
+.account-role {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.content {
+    max-width: 1400px;
+    margin: auto;
+    padding: 35px 30px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.welcome h2 {
+    font-size: clamp(25px, 4vw, 36px);
+    margin: 14px 0;
+}
+
+.welcome p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.date {
+    color: var(--gold);
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin: 30px 0;
+}
+
+.stat-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 22px;
+}
+
+.stat-icon {
+    color: var(--gold);
+    margin-bottom: 18px;
+}
+
+.stat-value {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 9px;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.section-title {
+    font-size: 20px;
+    margin: 35px 0 20px;
+}
+
+.modules {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.module {
+    text-align: left;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: white;
+    padding: 24px;
+    transition: border-color .2s;
+}
+
+.module:hover {
+    border-color: var(--gold);
+}
+
+.module i {
+    color: var(--gold);
+}
+
+.module h3 {
+    font-size: 16px;
+    margin: 18px 0 10px;
+}
+
+.module p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+.module-status {
+    display: inline-block;
+    margin-top: 15px;
+    font-size: 10px;
+    color: var(--gold);
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    line-height: 1.7;
+}
+
+.panel p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.notice {
+    margin-top: 20px;
+    color: #fcd9a0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+footer strong {
+    color: var(--gold);
+    letter-spacing: 2px;
+    font-size: 10px;
+}
+
+.loading {
+    min-height: 100vh;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    color: var(--gold);
+    padding: 25px;
+    line-height: 1.8;
+}
+
+.loading a {
+    color: var(--gold);
+}
+
+.overlay {
+    display: none;
+}
+
+@media (max-width: 1100px) {
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .modules {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        transform: translateX(-100%);
+        transition: transform .25s ease;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .overlay.open {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,.6);
+        z-index: 90;
+    }
+
+    .main {
+        margin-left: 0;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+    .topbar {
+        padding: 16px;
+    }
+
+    .account-info {
+        display: none;
+    }
+
+    .content {
+        padding: 25px 16px;
+    }
+
+    .stats {
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 18px 14px;
+    }
+
+    .modules {
+        grid-template-columns: 1fr;
+    }
+
+    .module {
+        padding: 20px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="loading" class="loading" role="status">
+    Vérification de votre session sécurisée...
+</div>
+
+<div id="app" hidden>
+
+    <div id="overlay" class="overlay"></div>
+
+    <aside id="sidebar" class="sidebar">
+
+        <div class="brand">
+            <h1>MALO VTC</h1>
+            <p>ADMINISTRATION</p>
+        </div>
+
+        <div class="nav-label">ESPACE PRINCIPAL</div>
+
+        <button class="nav-button active"
+                data-page="home">
+            <i data-lucide="layout-dashboard"></i>
+            Tableau de bord
+        </button>
+
+        <button class="nav-button"
+                data-page="reservations">
+            <i data-lucide="calendar-days"></i>
+            Réservations
+        </button>
+
+        <div class="nav-label">GESTION DU SITE</div>
+
+        <button class="nav-button"
+                data-page="services">
+            <i data-lucide="car"></i>
+            Services et tarifs
+        </button>
+
+        <button class="nav-button"
+                data-page="gallery">
+            <i data-lucide="images"></i>
+            Galerie photos
+        </button>
+
+        <button class="nav-button"
+                data-page="content">
+            <i data-lucide="file-text"></i>
+            Contenu du site
+        </button>
+
+        <div class="nav-label">MON COMPTE</div>
+
+        <button class="nav-button"
+                data-page="settings">
+            <i data-lucide="settings"></i>
+            Paramètres
+        </button>
+
+        <button class="nav-button"
+                id="visitWebsite">
+            <i data-lucide="globe"></i>
+            Voir le site
+        </button>
+
+        <button class="nav-button logout"
+                id="logoutButton">
+            <i data-lucide="log-out"></i>
+            Déconnexion
+        </button>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <button id="menuButton"
+                    class="menu-button"
+                    aria-label="Ouvrir le menu"
+                    aria-expanded="false">
+                <i data-lucide="menu"></i>
+            </button>
+
+            <div id="pageTitle" class="topbar-title">
+                Tableau de bord
+            </div>
+
+            <div class="account">
+
+                <div class="avatar">
+                    <i data-lucide="user"></i>
+                </div>
+
+                <div class="account-info">
+                    <div id="accountName"
+                         class="account-name"></div>
+
+                    <div id="accountRole"
+                         class="account-role"></div>
+                </div>
+
+            </div>
+
+        </header>
+
+        <div class="content">
+
+            <section id="homePage">
+
+                <div class="welcome">
+
+                    <div class="eyebrow">
+                        ESPACE PROFESSIONNEL
+                    </div>
+
+                    <h2>
+                        Bonjour, <span id="welcomeName"></span>
+                    </h2>
+
+                    <p>
+                        Bienvenue dans votre espace
+                        de gestion MALO VTC.
+                        Gérez votre activité depuis
+                        une seule plateforme.
+                    </p>
+
+                    <div id="currentDate"
+                         class="date"></div>
+
+                </div>
+
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i data-lucide="calendar-days"></i>
+                        </div>
+                        <div id="totalReservations"
+                             class="stat-value">—</div>
+                        <div class="stat-label">
+                            Total réservations
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i data-lucide="clock"></i>
+                        </div>
+                        <div id="pendingReservations"
+                             class="stat-value">—</div>
+                        <div class="stat-label">
+                            En attente
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i data-lucide="car"></i>
+                        </div>
+                        <div id="activeServices"
+                             class="stat-value">—</div>
+                        <div class="stat-label">
+                            Services actifs
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i data-lucide="check-circle"></i>
+                        </div>
+                        <div id="completedReservations"
+                             class="stat-value">—</div>
+                        <div class="stat-label">
+                            Courses terminées
+                        </div>
+                    </div>
+
+                </div>
+
+                <div id="statsNotice"
+                     class="notice"
+                     role="status"
+                     hidden></div>
+
+                <h2 class="section-title">
+                    Gestion de votre activité
+                </h2>
+
+                <div class="modules">
+
+                    <button class="module"
+                            data-page="reservations">
+                        <i data-lucide="calendar-days"></i>
+                        <h3>Réservations</h3>
+                        <p>
+                            Consultez et gérez les demandes
+                            de réservation de vos clients.
+                        </p>
+                        <span class="module-status">
+                            MODULE EN PRÉPARATION
+                        </span>
+                    </button>
+
+                    <button class="module"
+                            data-page="services">
+                        <i data-lucide="car"></i>
+                        <h3>Services et tarifs</h3>
+                        <p>
+                            Gérez vos prestations,
+                            descriptions et tarifs.
+                        </p>
+                        <span class="module-status">
+                            MODULE EN PRÉPARATION
+                        </span>
+                    </button>
+
+                    <button class="module"
+                            data-page="gallery">
+                        <i data-lucide="images"></i>
+                        <h3>Galerie photos</h3>
+                        <p>
+                            Ajoutez et organisez
+                            les photos de votre activité.
+                        </p>
+                        <span class="module-status">
+                            MODULE EN PRÉPARATION
+                        </span>
+                    </button>
+
+                    <button class="module"
+                            data-page="content">
+                        <i data-lucide="file-text"></i>
+                        <h3>Contenu du site</h3>
+                        <p>
+                            Modifiez les informations
+                            et les textes de votre site.
+                        </p>
+                        <span class="module-status">
+                            MODULE EN PRÉPARATION
+                        </span>
+                    </button>
+
+                    <button class="module"
+                            data-page="settings">
+                        <i data-lucide="settings"></i>
+                        <h3>Paramètres</h3>
+                        <p>
+                            Consultez les informations
+                            de votre compte administrateur.
+                        </p>
+                    </button>
+
+                </div>
+
+            </section>
+
+            <section id="modulePage" hidden>
+
+                <h2 id="moduleTitle"
+                    class="section-title"></h2>
+
+                <div class="panel">
+
+                    <p id="moduleDescription"></p>
+
+                    <button class="nav-button"
+                            data-page="home">
+                        <i data-lucide="arrow-left"></i>
+                        Retour au tableau de bord
+                    </button>
+
+                </div>
+
+            </section>
+
+            <p id="actionNotice"
+               class="notice"
+               role="status"
+               hidden></p>
+
+        </div>
+
+        <footer>
+            © 2026 MALO VTC — Tous droits réservés.
+            <br>
+            <strong>POWERED BY GODZYA GROUP</strong>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="supabase-config.js"></script>
+
+<script>
+
+const client = window.maloSupabase;
+
+const loading = document.getElementById("loading");
+const app = document.getElementById("app");
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("overlay");
+const menuButton = document.getElementById("menuButton");
+
+let currentProfile = null;
+
+const pages = {
+
+    home: "Tableau de bord",
+    reservations: "Réservations",
+    services: "Services et tarifs",
+    gallery: "Galerie photos",
+    content: "Contenu du site",
+    settings: "Paramètres"
+
+};
+
+function redirectToLogin() {
+
+    app.hidden = true;
+    window.location.replace("admin.html");
+
+}
+
+function closeMenu() {
+
+    sidebar.classList.remove("open");
+    overlay.classList.remove("open");
+    menuButton.setAttribute("aria-expanded", "false");
+
+}
+
+function showPage(page) {
+
+    if (!Object.hasOwn(pages, page)) return;
+
+    document.getElementById("pageTitle").textContent =
+        pages[page];
+
+    document.getElementById("homePage").hidden =
+        page !== "home";
+
+    document.getElementById("modulePage").hidden =
+        page === "home";
+
+    document.getElementById("moduleTitle").textContent =
+        pages[page];
+
+    const description =
+        document.getElementById("moduleDescription");
+
+    if (page === "settings" && currentProfile) {
+
+        description.textContent =
+            "Compte : " + currentProfile.full_name +
+            " — " + roleLabel(currentProfile.role);
+
+    } else {
+
+        description.textContent =
+            "Ce module est en cours de préparation. " +
+            "Ses fonctionnalités seront disponibles prochainement.";
+
+    }
+
+    document.querySelectorAll(".nav-button[data-page]")
+        .forEach(function (button) {
+
+            button.classList.toggle(
+                "active",
+                button.dataset.page === page
+            );
+
+        });
+
+    closeMenu();
+
+}
+
+function roleLabel(role) {
+
+    return role === "technical_admin"
+        ? "Administrateur technique"
+        : "Administrateur principal";
+
+}
+
+async function verifyAccess() {
+
+    if (!client) {
+
+        throw new Error(
+            "Connexion au serveur indisponible."
+        );
+
+    }
+
+    const { data, error } =
+        await client.auth.getUser();
+
+    if (error || !data.user) {
+
+        redirectToLogin();
+        return false;
+
+    }
+
+    const { data: profile, error: profileError } =
+        await client
+            .from("admin_profiles")
+            .select("full_name, role, active")
+            .eq("user_id", data.user.id)
+            .maybeSingle();
+
+    if (profileError) {
+
+        throw new Error(
+            "Impossible de vérifier vos autorisations."
+        );
+
+    }
+
+    if (
+        !profile ||
+        profile.active !== true ||
+        !["technical_admin", "business_admin"]
+            .includes(profile.role)
+    ) {
+
+        await client.auth.signOut();
+        redirectToLogin();
+
+        return false;
+
+    }
+
+    currentProfile = profile;
+
+    return true;
+
+}
+
+async function loadCount(
+    table,
+    elementId,
+    filterColumn,
+    filterValue
+) {
+
+    const element =
+        document.getElementById(elementId);
+
+    try {
+
+        let query = client
+            .from(table)
+            .select("*", {
+                count: "exact",
+                head: true
+            });
+
+        if (filterColumn) {
+
+            query = query.eq(
+                filterColumn,
+                filterValue
+            );
+
+        }
+
+        const { count, error } = await query;
+
+        if (error) throw error;
+
+        element.textContent = count ?? "—";
+
+    } catch (error) {
+
+        element.textContent = "—";
+
+        const notice =
+            document.getElementById("statsNotice");
+
+        notice.hidden = false;
+
+        notice.textContent =
+            "Certaines statistiques sont indisponibles.";
+
+    }
+
+}
+
+async function loadStatistics() {
+
+    await Promise.all([
+
+        loadCount(
+            "reservations",
+            "totalReservations"
+        ),
+
+        loadCount(
+            "reservations",
+            "pendingReservations",
+            "status",
+            "pending"
+        ),
+
+        loadCount(
+            "services",
+            "activeServices",
+            "active",
+            true
+        ),
+
+        loadCount(
+            "reservations",
+            "completedReservations",
+            "status",
+            "completed"
+        )
+
+    ]);
+
+}
+
+async function initialize() {
+
+    try {
+
+        const authorized = await verifyAccess();
+
+        if (!authorized) return;
+
+        document.getElementById("accountName")
+            .textContent = currentProfile.full_name;
+
+        document.getElementById("welcomeName")
+            .textContent = currentProfile.full_name;
+
+        document.getElementById("accountRole")
+            .textContent = roleLabel(currentProfile.role);
+
+        document.getElementById("currentDate")
+            .textContent = new Intl.DateTimeFormat(
+               
