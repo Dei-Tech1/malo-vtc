@@ -945,7 +945,135 @@ async function initialize() {
 
         document.getElementById("accountRole")
             .textContent = roleLabel(currentProfile.role);
-
+        
         document.getElementById("currentDate")
             .textContent = new Intl.DateTimeFormat(
+                "fr-FR",
+                { dateStyle: "full" }
+            ).format(new Date());
+
+        loading.hidden = true;
+        app.hidden = false;
+
+        if (window.lucide) {
+
+            window.lucide.createIcons();
+
+        }
+
+        client.auth.onAuthStateChange(
+            function (event) {
+
+                if (event === "SIGNED_OUT") {
+
+                    redirectToLogin();
+
+                }
+
+            }
+        );
+
+        await loadStatistics();
+
+    } catch (error) {
+
+        app.hidden = true;
+        loading.hidden = false;
+
+        loading.textContent =
+            "Accès indisponible. " + error.message;
+
+        const link = document.createElement("a");
+
+        link.href = "admin.html";
+        link.textContent = "Retour à la connexion";
+
+        loading.appendChild(link);
+
+    }
+
+}
+
+menuButton.addEventListener("click", function () {
+
+    const opened = sidebar.classList.toggle("open");
+
+    overlay.classList.toggle("open", opened);
+
+    menuButton.setAttribute(
+        "aria-expanded",
+        String(opened)
+    );
+
+});
+
+overlay.addEventListener("click", closeMenu);
+
+document.querySelectorAll("[data-page]")
+    .forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            showPage(button.dataset.page);
+
+        });
+
+    });
+
+document.getElementById("visitWebsite")
+    .addEventListener("click", function () {
+
+        window.open(
+            "index.html",
+            "_blank",
+            "noopener,noreferrer"
+        );
+
+    });
+
+document.getElementById("logoutButton")
+    .addEventListener("click", async function () {
+
+        const button = this;
+
+        button.disabled = true;
+
+        try {
+
+            const { error } =
+                await client.auth.signOut({
+                    scope: "local"
+                });
+
+            if (error) throw error;
+
+            redirectToLogin();
+
+        } catch (error) {
+
+            const notice =
+                document.getElementById("actionNotice");
+
+            notice.hidden = false;
+
+            notice.textContent =
+                "La déconnexion a échoué. Réessayez.";
+
+            closeMenu();
+
+        } finally {
+
+            button.disabled = false;
+
+        }
+
+    });
+
+initialize();
+
+</script>
+
+</body>
+</html>
+
                
