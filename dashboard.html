@@ -786,7 +786,29 @@ function showPage(page) {
 
         }
 
+    
+    } else if (page === "services") {
+
+        description.hidden = true;
+
+        if (window.MaloServices) {
+
+            window.MaloServices.mount(
+                moduleContainer,
+                loadStatistics
+            );
+
+        } else {
+
+            description.hidden = false;
+
+            description.textContent =
+                "Module de services indisponible.";
+
+        }
+
     } else if (page === "settings" && currentProfile) {
+
 
         description.textContent =
             "Compte : " + currentProfile.full_name +
